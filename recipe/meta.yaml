@@ -12,7 +12,7 @@ source:
 build:
   skip: true  # [py<312 or win]
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 0
+  number: 1
 
 requirements:
   build:
@@ -27,6 +27,7 @@ requirements:
     - setuptools
     - setuptools-scm >=8.0
     - pip
+    - yaml
   run:
     - python
 
@@ -38,6 +39,8 @@ test:
   commands:
     - pip check
     - pytest src/starlink/ast/test/test.py
+    # The YamlChan unit test skips when YAML support is missing, so check it explicitly.
+    - python -c "import os, tempfile, starlink.Ast as Ast; ch = Ast.YamlChan(); ch.SinkFile = os.path.join(tempfile.mkdtemp(), 'test.asdf'); assert ch.write(Ast.FrameSet(Ast.Frame(2))) == 1"
   requires:
     - pip
     - pytest
