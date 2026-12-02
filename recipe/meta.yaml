@@ -1,5 +1,5 @@
 {% set name = "starlink-pyast" %}
-{% set version = "4.2.0" %}
+{% set version = "4.3.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/starlink_pyast-{{ version }}.tar.gz
-  sha256: a16d2e35a10a1175afca695fb503c3f5fb1db4a31b41f6e2c9df0a3c8efc733e
+  sha256: 557e8601ce8df647e5e03a389ffc2f77313904a96a368378281bd60eed00910c
 
 build:
   skip: true  # [py<312 or win]
